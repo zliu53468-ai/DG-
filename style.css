@@ -1,0 +1,181 @@
+body {
+  font-family: 'Orbitron', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(45deg, #0a0a23, #1b263b, #0a0a23);
+  background-size: 200% 200%;
+  animation: gradientBG 15s ease infinite;
+  color: #e0e1dd;
+  overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 到期遮罩 */
+#expired-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.expired-message {
+  color: #ff5252;
+  font-size: 1.5rem;
+  text-align: center;
+  text-shadow: 0 0 10px #ff5252;
+}
+
+/* 登入遮罩 */
+#login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+#login-overlay input {
+  padding: 10px;
+  font-size: 1.1rem;
+  border-radius: 6px;
+  border: none;
+  background: #1b263b;
+  color: #e0e1dd;
+  width: 220px;
+  margin-bottom: 12px;
+  box-shadow: 0 0 10px #00ffe7;
+  transition: box-shadow 0.3s ease;
+}
+#login-overlay input:focus {
+  outline: none;
+  box-shadow: 0 0 15px #00ffe7;
+}
+#login-overlay button {
+  padding: 10px 20px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(45deg, #00ffe7, #7b2cbf);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00ffe7;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+#login-overlay button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00ffe7;
+}
+#login-error {
+  color: #ff5252;
+  margin-top: 8px;
+  text-shadow: 0 0 5px #ff5252;
+}
+
+/* 主介面（9:16比例） */
+.app-container {
+  width: 540px;
+  height: 960px;
+  margin: 20px auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  background: rgba(10, 10, 35, 0.8);
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 255, 231, 0.5);
+}
+
+.app-title {
+  font-size: 2rem;
+  text-align: center;
+  color: #00ffe7;
+  text-shadow: 0 0 10px #00ffe7, 0 0 20px #7b2cbf;
+  animation: neonFlicker 2s infinite alternate;
+}
+
+@keyframes neonFlicker {
+  0% { text-shadow: 0 0 10px #00ffe7, 0 0 20px #7b2cbf; }
+  100% { text-shadow: 0 0 15px #00ffe7, 0 0 25px #7b2cbf; }
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card {
+  background: rgba(16, 20, 28, 0.9);
+  padding: 12px;
+  border-radius: 8px;
+  width: 100%;
+  border: 1px solid #00ffe7;
+  box-shadow: 0 0 15px rgba(0, 255, 231, 0.3);
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #00ffe7;
+  text-shadow: 0 0 5px #00ffe7;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.controls button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(45deg, #1b263b, #415a77);
+  color: #e0e1dd;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 0 10px #7b2cbf;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+.controls button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #7b2cbf;
+}
+.controls button:active {
+  background: linear-gradient(45deg, #16202a, #354a63);
+}
+
+/* 響應式設計 */
+@media (max-width: 600px) {
+  .app-container {
+    width: 100%;
+    height: auto;
+    padding: 10px;
+  }
+  .card {
+    min-width: 100%;
+  }
+  .app-title {
+    font-size: 1.5rem;
+  }
+}

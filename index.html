@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>8 月版本 .1</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI百家樂預測系統 D1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- 到期遮罩 -->
+  <div id="expired-overlay" style="display: none;">
+    <div class="expired-message">本系統已於 2025/9/10 23:59:59 (台灣台北時間) 到期，無法繼續使用。</div>
+  </div>
+
+  <!-- 登入遮罩 -->
+  <div id="login-overlay">
+    <input type="password" id="password-input" placeholder="輸入程序密碼"/>
+    <button id="btn-login">登入</button>
+    <div id="login-error"></div>
+  </div>
+
+  <!-- 主系統介面 -->
+  <div class="app-container">
+    <h1 class="app-title">AI百家樂預測系統 D1</h1>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">歷史記錄</div>
+        <div id="history">—</div>
+      </div>
+      <div class="card">
+        <div class="card-title">下一局預測機率</div>
+        <ul>
+          <li>莊家 (B)：<span id="prob-B">—</span>%</li>
+          <li>閒家 (P)：<span id="prob-P">—</span>%</li>
+          <li>和局 (T)：<span id="prob-T">—</span>%</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">路型判斷</div>
+        <ul>
+          <li>單跳：<span id="pattern-single">—</span></li>
+          <li>雙跳：<span id="pattern-double">—</span></li>
+          <li>一房兩廳：<span id="pattern-one-two">—</span></li>
+          <li>長龍：<span id="pattern-dragon">—</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">下注建議</div>
+        <div id="suggestion">—</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-B">莊 (B)</button>
+      <button id="btn-P">閒 (P)</button>
+      <button id="btn-T">和 (T)</button>
+      <button id="btn-undo">返回</button>
+      <button id="btn-reset">重置</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
